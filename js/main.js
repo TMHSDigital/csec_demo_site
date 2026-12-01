@@ -1,23 +1,8 @@
 document.addEventListener('DOMContentLoaded', () => {
-  // Initialize the site
-  initTheme();
+  // Initialize the site (theme is handled by theme.js)
   renderTools(toolsData);
   setupEventListeners();
 });
-
-// Initialize theme based on user preference or system preference
-function initTheme() {
-  const prefersDarkMode = window.matchMedia('(prefers-color-scheme: dark)').matches;
-  const savedTheme = localStorage.getItem('theme');
-  
-  if (savedTheme) {
-    document.body.setAttribute('data-theme', savedTheme);
-  } else if (prefersDarkMode) {
-    document.body.setAttribute('data-theme', 'dark');
-  } else {
-    document.body.setAttribute('data-theme', 'light');
-  }
-}
 
 // Render the tool cards to the DOM
 function renderTools(tools) {
@@ -77,10 +62,6 @@ function createToolCard(tool) {
 
 // Set up event listeners for interactivity
 function setupEventListeners() {
-  // Theme toggle
-  const themeToggleBtn = document.getElementById('theme-toggle-btn');
-  themeToggleBtn.addEventListener('click', toggleTheme);
-  
   // Search functionality
   const searchInput = document.getElementById('search-input');
   searchInput.addEventListener('input', handleSearch);
@@ -97,15 +78,6 @@ function setupEventListeners() {
       handleCopy(e);
     }
   });
-}
-
-// Toggle between light and dark theme
-function toggleTheme() {
-  const currentTheme = document.body.getAttribute('data-theme');
-  const newTheme = currentTheme === 'light' ? 'dark' : 'light';
-  
-  document.body.setAttribute('data-theme', newTheme);
-  localStorage.setItem('theme', newTheme);
 }
 
 // Handle search input and filter tools
