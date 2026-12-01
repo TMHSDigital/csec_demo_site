@@ -89,8 +89,7 @@ To add a new cybersecurity tool to the showcase:
    {
      id: "tool-id", // Unique identifier, kebab-case
      name: "Tool Name",
-     category: "category", // One of: network, forensics, pentest (or add new categories)
-     categoryDisplay: "Category Display Name",
+     category: "category", // A key of `categories` in js/tools-data.js: network, forensics, pentest
      description: "A detailed description of the tool.",
      installCommand: "Installation command(s) with OS variations",
      usageExample: "Basic usage examples with comments",
@@ -98,9 +97,7 @@ To add a new cybersecurity tool to the showcase:
    }
    ```
 
-3. If you're adding a new category:
-   - Add a new filter button in `index.html` under the `.filter-buttons` div
-   - Update the CSS if needed in `css/styles.css`
+3. If you're adding a new category, add it to `categories` at the top of `js/tools-data.js` with a label and an icon. The filter button, card label, and icon are generated from it.
 
 ## Customizing the Theme
 

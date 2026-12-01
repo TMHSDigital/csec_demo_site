@@ -54,6 +54,10 @@ try {
   await home.fill('#search-input', 'nmap');
   if ((await count()) !== 1) failures.push(`index.html: search "nmap" shows ${await count()} cards, expected 1`);
 
+  // Category labels shown on the cards are searchable
+  await home.fill('#search-input', 'penetration testing');
+  if ((await count()) !== 3) failures.push(`index.html: search "penetration testing" shows ${await count()} cards, expected 3`);
+
   await home.click('#theme-toggle-btn');
 
   // Test environment page: loads cleanly, theme toggle works

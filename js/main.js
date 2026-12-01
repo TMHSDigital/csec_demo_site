@@ -1,5 +1,6 @@
 document.addEventListener('DOMContentLoaded', () => {
   // Initialize the site (theme is handled by theme.js)
+  renderFilterButtons();
   renderTools(toolsData);
   setupEventListeners();
   updateActiveNav();
@@ -45,19 +46,14 @@ function createToolCard(tool) {
   card.className = 'tool-card';
   card.setAttribute('data-category', tool.category);
   
-  // Icon by category
-  let icon = '';
-  if (tool.category === 'network') icon = '🌐';
-  else if (tool.category === 'forensics') icon = '🕵️';
-  else if (tool.category === 'pentest') icon = '🛡️';
-  else icon = '🔧';
+  const { label, icon } = getCategory(tool.category);
 
   card.innerHTML = `
     <div class="tool-card-header">
       <span class="tool-icon" aria-hidden="true">${icon}</span>
       <div>
         <h3 class="tool-name">${sanitizeHTML(tool.name)}</h3>
-        <span class="tool-category">${sanitizeHTML(tool.categoryDisplay)}</span>
+        <span class="tool-category">${sanitizeHTML(label)}</span>
         <p class="tool-description">${sanitizeHTML(tool.description)}</p>
       </div>
     </div>
@@ -80,6 +76,26 @@ function createToolCard(tool) {
 }
 
 // Set up event listeners for interactivity
+// Category label and icon, with a fallback for categories not in the list
+function getCategory(key) {
+  return categories[key] || { label: key, icon: '🔧' };
+}
+
+// Add one filter button per category, with its tool count
+function renderFilterButtons() {
+  const container = document.querySelector('.filter-buttons');
+
+  Object.keys(categories).forEach(key => {
+    const count = toolsData.filter(tool => tool.category === key).length;
+    const button = document.createElement('button');
+    button.className = 'filter-btn';
+    button.dataset.filter = key;
+    button.setAttribute('aria-pressed', 'false');
+    button.textContent = `${categories[key].label} (${count})`;
+    container.appendChild(button);
+  });
+}
+
 function setupEventListeners() {
   // Search functionality
   const searchInput = document.getElementById('search-input');
@@ -117,7 +133,8 @@ function handleSearch() {
       return (
         tool.name.toLowerCase().includes(searchTerm) ||
         tool.description.toLowerCase().includes(searchTerm) ||
-        tool.category.toLowerCase().includes(searchTerm)
+        tool.category.toLowerCase().includes(searchTerm) ||
+        getCategory(tool.category).label.toLowerCase().includes(searchTerm)
       );
     });
   }
