@@ -36,8 +36,8 @@ const toolsData = [
     category: "forensics",
     categoryDisplay: "Forensics",
     description: "Volatility is an open-source memory forensics framework for incident response and malware analysis. It's used for extracting digital artifacts from volatile memory (RAM) samples.",
-    installCommand: "pip install volatility3  # Install Volatility 3\n\n# For Volatility 2\ngit clone https://github.com/volatilityfoundation/volatility.git\ncd volatility\npython setup.py install",
-    usageExample: "# List available plugins\nvolatility -h\n\n# Identify the operating system profile\nvolatility -f memory.dmp imageinfo\n\n# List running processes\nvolatility -f memory.dmp --profile=Win10x64_19041 pslist",
+    installCommand: "pip install volatility3  # Installs the 'vol' command\n\n# Or from source\ngit clone https://github.com/volatilityfoundation/volatility3.git\ncd volatility3\npip install .",
+    usageExample: "# List available plugins\nvol -h\n\n# Identify the OS (Volatility 3 needs no profile)\nvol -f memory.dmp windows.info\n\n# List running processes\nvol -f memory.dmp windows.pslist",
     documentationUrl: "https://volatility3.readthedocs.io/en/latest/"
   },
   {
@@ -58,7 +58,7 @@ const toolsData = [
     description: "Autopsy is a digital forensics platform and graphical interface to The Sleuth Kit and other digital forensics tools. It is used by law enforcement, military, and corporate examiners to investigate what happened on a computer.",
     installCommand: "# Download from official website\n# https://www.autopsy.com/download/\n\n# Debian/Ubuntu\nsudo apt install autopsy",
     usageExample: "# Launch Autopsy\nautopsy\n\n# Create a new case\n# Follow GUI instructions to add data sources",
-    documentationUrl: "http://sleuthkit.org/autopsy/docs/user-docs/latest/"
+    documentationUrl: "https://sleuthkit.org/autopsy/docs/user-docs/latest/"
   },
   {
     id: "owasp-zap",
@@ -66,8 +66,8 @@ const toolsData = [
     category: "pentest",
     categoryDisplay: "Penetration Testing",
     description: "OWASP Zed Attack Proxy (ZAP) is a free, open-source penetration testing tool being maintained by the Open Web Application Security Project. ZAP is designed specifically for testing web applications and is both flexible and extensible.",
-    installCommand: "# Download from official website\n# https://www.zaproxy.org/download/\n\n# Kali Linux\nsudo apt install zaproxy\n\n# Using Docker\ndocker pull owasp/zap2docker-stable",
-    usageExample: "# Launch ZAP\nzaproxy\n\n# Quick scan using the command line\n# Only scan a local copy or a lab you own, never a hosted site\nzap-cli quick-scan --self-contained --start-options '-config api.disablekey=true' http://127.0.0.1:8000\n\n# Spider the local copy\nzap-cli spider http://127.0.0.1:8000",
+    installCommand: "# Download from official website\n# https://www.zaproxy.org/download/\n\n# Kali Linux\nsudo apt install zaproxy\n\n# Using Docker\ndocker pull zaproxy/zap-stable",
+    usageExample: "# Launch ZAP\nzaproxy\n\n# Passive baseline scan with Docker\n# Only scan a local copy or a lab you own, never a hosted site\ndocker run --rm -t --add-host=host.docker.internal:host-gateway zaproxy/zap-stable zap-baseline.py -t http://host.docker.internal:8000\n\n# Full (active) scan of the local copy\ndocker run --rm -t --add-host=host.docker.internal:host-gateway zaproxy/zap-stable zap-full-scan.py -t http://host.docker.internal:8000",
     documentationUrl: "https://www.zaproxy.org/docs/"
   }
 ]; 
