@@ -7,7 +7,7 @@ import { join, extname, normalize } from 'node:path';
 import { chromium } from 'playwright';
 
 const siteDir = process.argv[2] || '_site';
-const types = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.md': 'text/markdown', '.txt': 'text/plain' };
+const types = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.md': 'text/markdown', '.txt': 'text/plain', '.svg': 'image/svg+xml' };
 
 const server = createServer(async (req, res) => {
   const path = normalize(decodeURIComponent(new URL(req.url, 'http://x').pathname)).replace(/^([/\\])+/, '');
@@ -29,8 +29,7 @@ const failures = [];
 async function openPage(path) {
   const page = await browser.newPage();
   page.on('console', msg => {
-    // No favicon is shipped; browsers request one anyway
-    if (msg.type() === 'error' && !msg.location().url.endsWith('/favicon.ico')) {
+    if (msg.type() === 'error') {
       failures.push(`${path}: console error: ${msg.text()}`);
     }
   });
