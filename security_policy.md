@@ -20,19 +20,27 @@ This page contains intentional vulnerabilities designed for educational purposes
 
 ### 2.2 Authorized Testing Activities
 
-The following testing activities are permitted on this domain:
+The following testing activities are permitted, limited to the client-side content of this site's own pages:
 
-- Vulnerability scanning
-- Network mapping
-- Port scanning
-- Web application security testing (including XSS testing, SQL injection testing, etc.)
-- Non-destructive penetration testing
+- Manual web application testing of the test environment page in your own browser (XSS, SQL injection simulation, IDOR, redirects)
+- Inspecting and modifying requests with a local intercepting proxy (OWASP ZAP, Burp Suite) at a low, manual rate
+- Reviewing page source and scripts
 
-### 2.3 Testing Limitations
+### 2.3 Out of Scope
+
+This site is hosted on GitHub Pages. The servers, network, and services that host it belong to GitHub, and the site owner cannot authorize testing against them. The following are **not** authorized by this policy:
+
+- Port scanning, network mapping, or service fingerprinting of the hosting infrastructure
+- Automated or active vulnerability scanning (e.g. ZAP active scan, `nmap --script`)
+- Any testing of GitHub systems, which is governed by GitHub's own terms and security policies
+
+To practice network scanning, use `scanme.nmap.org`, which the Nmap project provides for this purpose, or a local lab such as OWASP Juice Shop.
+
+### 2.4 Testing Limitations
 
 Security testing must:
 
-- Be limited to the designated domain only
+- Be limited to the client-side content of this site's pages
 - Not disrupt service availability for other users
 - Not attempt to exfiltrate or compromise any legitimate user data
 - Not perform denial of service (DoS) attacks
@@ -62,13 +70,14 @@ TM Hospitality Strategies is committed to:
 - Vulnerability assessment: 1-2 weeks
 - Remediation timeline: Depends on severity and complexity
 
-## 4. Legal Protections
+## 4. Good-Faith Research
 
-Security researchers who comply with this policy when conducting security testing will be:
+For security researchers who comply with this policy, TM Hospitality Strategies:
 
-- Considered authorized under the Computer Fraud and Abuse Act (CFAA)
-- Given safe harbor from legal action by TM Hospitality Strategies
-- Acknowledged for their contributions (if desired)
+- Will not pursue legal action for testing of this site's own client-side content within the scope above
+- Will acknowledge contributions (if desired)
+
+This commitment covers only TM Hospitality Strategies and this site's content. It cannot grant permission on behalf of GitHub or any other third party.
 
 ## 5. Contact Information
 

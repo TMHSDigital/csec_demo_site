@@ -12,15 +12,18 @@ This guide provides step-by-step instructions for using the cybersecurity tools 
 
 ### Port and Service Discovery
 
+This site runs on GitHub Pages, so its servers belong to GitHub and are **out of scope** for scanning. Practice Nmap against `scanme.nmap.org`, which the Nmap project provides for this purpose, or against a local lab:
+
 ```bash
-# Basic scan of the domain
-nmap -A tmhsdigtal.github.io
+# Basic scan (scanme.nmap.org permits light scanning)
+nmap -A scanme.nmap.org
 
 # Scan with version detection
-nmap -sV tmhsdigtal.github.io
+nmap -sV scanme.nmap.org
 
-# Scan for specific web vulnerabilities
-nmap --script "http-*" tmhsdigtal.github.io
+# Scan a local lab, e.g. OWASP Juice Shop in Docker
+docker run --rm -p 3000:3000 bkimminich/juice-shop
+nmap -sV -p 3000 127.0.0.1
 ```
 
 ### What to Look For
@@ -35,8 +38,8 @@ nmap --script "http-*" tmhsdigtal.github.io
 ### Setting Up the Test
 
 1. Launch OWASP ZAP
-2. Enter the URL in the quick start panel: `https://tmhsdigtal.github.io/test-environment.html`
-3. Click "Attack" to perform an automated scan
+2. Use **Manual Explore** to open the test environment page through ZAP's proxy: `https://tmhsdigital.github.io/csec_demo_site/test-environment.html`
+3. Do not run an automated active scan ("Attack") against the hosted site: it targets GitHub's servers. All vulnerabilities on the test page are client-side, so manual testing exercises them fully. Run active scans only against a local copy (`python -m http.server`) or a local lab.
 
 ### Manual Testing (XSS)
 
@@ -64,7 +67,7 @@ nmap --script "http-*" tmhsdigtal.github.io
 ### Capturing and Analyzing Traffic
 
 1. Start Wireshark and select your network interface
-2. Apply a display filter for the domain: `http.host contains "tmhsdigtal.github.io"`
+2. Apply a display filter for the domain: `tls.handshake.extensions_server_name contains "tmhsdigital.github.io"` (the site is served over HTTPS, so `http.host` will not match)
 3. Navigate to the test environment page in your browser
 4. Observe the HTTP/HTTPS traffic
 
@@ -109,17 +112,16 @@ After discovering vulnerabilities, document them using the provided templates:
 
 Remember these important limitations:
 
-- Only test the designated domain (tmhsdigtal.github.io)
-- Focus primarily on the test-environment.html page
+- Only test the client-side content of this site's pages, primarily test-environment.html
+- No port scanning, network mapping, or automated scanning of the hosted site (GitHub's infrastructure)
 - Do not perform DoS attacks
-- Do not attempt to compromise GitHub Pages infrastructure
+- Do not attempt to test or compromise GitHub Pages infrastructure
 - Stop testing if you discover a vulnerability in the main site (not the test page)
 
 ## 7. Legal Considerations
 
-Your testing is explicitly authorized under these conditions:
+The site owner permits testing under these conditions (this cannot extend to GitHub's systems):
 
-- You are the site owner or have permission
 - Testing is limited to the scope defined in the security policy
 - All activities are non-destructive
 - No user data is compromised or exfiltrated

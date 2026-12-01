@@ -73,16 +73,15 @@
                 <p>Each tool entry includes basic installation commands and usage examples to help you get started quickly. For comprehensive documentation, please visit the official documentation links provided.</p>
                 
                 <h3>Security Testing Policy</h3>
-                <p><strong>This site is designated as a security testing environment for authorized users.</strong> As the owner of this domain, you may conduct security testing activities against this website for educational and improvement purposes.</p>
-                <p>The following activities are permitted on this domain only:</p>
+                <p><strong>This site includes a practice page with intentional, client-side vulnerabilities.</strong> You may test the client-side code of this site's pages for educational purposes.</p>
+                <p>The following activities are permitted, limited to this site's own pages:</p>
                 <ul>
-                    <li>Vulnerability scanning</li>
-                    <li>Network mapping</li>
-                    <li>Port scanning</li>
-                    <li>Web application security testing</li>
-                    <li>Non-destructive penetration testing</li>
+                    <li>Manual testing of the test environment page in your own browser</li>
+                    <li>Inspecting and modifying requests with a local proxy (OWASP ZAP, Burp Suite) at a low, manual rate</li>
+                    <li>Reviewing the page source and scripts</li>
                 </ul>
-                <p>All security testing must be conducted responsibly, without disrupting service availability for other users, and without exposing or compromising any user data.</p>
+                <p><strong>Out of scope:</strong> the site is hosted on GitHub Pages, and its servers and network belong to GitHub. Port scanning, network mapping, automated vulnerability scanning, and any other testing of the hosting infrastructure are not authorized by this site and are governed by GitHub's terms. To practice network scanning, use <code>scanme.nmap.org</code> (provided by the Nmap project for this purpose) or a local lab.</p>
+                <p>All testing must be conducted responsibly, without disrupting service availability for other users.</p>
                 <p><a href="test-environment.html" class="tool-docs-link">Visit Testing Environment →</a></p>
                 <p><a href="security_policy.md" class="tool-docs-link">Full Security Policy →</a></p>
                 </div>
@@ -100,7 +99,7 @@
                     <span class="footer-icon" aria-hidden="true">⚠️</span>
                     <h3>Disclaimer</h3>
                     <p>These tools are provided for educational and professional use only. Always ensure you have appropriate authorization before using security tools on any system or network.</p>
-                    <p><strong>Legal Notice:</strong> This website is owned and operated by TM Hospitality Strategies. As the site owner, I explicitly authorize security testing against this domain for educational and security improvement purposes. Any security testing must be limited to this domain only and conducted in a responsible manner. Unauthorized testing of other systems or networks is illegal and prohibited.</p>
+                    <p><strong>Legal Notice:</strong> This website is owned and operated by TM Hospitality Strategies. The site owner authorizes testing of the client-side content of this site's pages for educational purposes, as described in the Security Testing Policy. This does not extend to GitHub's hosting infrastructure. Unauthorized testing of other systems or networks is illegal and prohibited.</p>
                 </div>
                 <div class="contact">
                     <span class="footer-icon" aria-hidden="true">💬</span>
