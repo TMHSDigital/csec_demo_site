@@ -20,6 +20,7 @@ function initTheme() {
   } else {
     document.body.setAttribute('data-theme', 'light');
   }
+  updateToggleState();
 }
 
 // Toggle between light and dark theme
@@ -29,4 +30,14 @@ function toggleTheme() {
 
   document.body.setAttribute('data-theme', newTheme);
   localStorage.setItem('theme', newTheme);
+  updateToggleState();
+}
+
+// Expose the current theme to assistive technology
+function updateToggleState() {
+  const themeToggleBtn = document.getElementById('theme-toggle-btn');
+  if (themeToggleBtn) {
+    const isDark = document.body.getAttribute('data-theme') === 'dark';
+    themeToggleBtn.setAttribute('aria-pressed', String(isDark));
+  }
 }

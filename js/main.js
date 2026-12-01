@@ -104,14 +104,19 @@ function handleSearch() {
   }
   
   renderTools(filteredTools);
+  announce(filteredTools.length === 1 ? '1 tool shown' : `${filteredTools.length} tools shown`);
 }
 
 // Handle category filter buttons
 function handleFilter(e) {
   const filterButtons = document.querySelectorAll('.filter-btn');
-  filterButtons.forEach(btn => btn.classList.remove('active'));
+  filterButtons.forEach(btn => {
+    btn.classList.remove('active');
+    btn.setAttribute('aria-pressed', 'false');
+  });
   
   e.target.classList.add('active');
+  e.target.setAttribute('aria-pressed', 'true');
   
   handleSearch(); // Re-apply search with new filter
 }
@@ -141,11 +146,21 @@ function handleCopy(e) {
   const originalText = e.target.textContent;
   e.target.textContent = 'Copied!';
   e.target.classList.add('copied');
+  announce('Copied to clipboard');
   
   setTimeout(() => {
     e.target.textContent = originalText;
     e.target.classList.remove('copied');
   }, 2000);
+}
+
+// Announce a short message to screen readers via the live region
+function announce(message) {
+  const status = document.getElementById('status-message');
+  if (!status) return;
+  status.textContent = '';
+  // Clear first so repeating the same message is announced again
+  setTimeout(() => { status.textContent = message; }, 50);
 }
 
 // Sanitize HTML to prevent XSS
