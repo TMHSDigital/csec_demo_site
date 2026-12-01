@@ -68,6 +68,16 @@ Visit the live site at: [https://TMHSDigtal.github.io/cybersec-tools-hub](https:
 
 4. Open your browser and navigate to `http://localhost:8000` or the appropriate port
 
+### Checks
+
+CI runs the same checks on every pull request and before every deploy:
+
+```bash
+npm ci
+npx playwright install chromium   # first time only
+npm run check                     # build _site, check links, validate HTML, smoke-test pages
+```
+
 ## Adding New Tools
 
 To add a new cybersecurity tool to the showcase:

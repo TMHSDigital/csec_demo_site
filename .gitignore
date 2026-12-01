@@ -17,6 +17,8 @@ desktop.ini
 *.tmp
 .temp/
 
-# If you add any build process in the future
+# Build output and dev tooling
+_site/
+node_modules/
 dist/
 build/ 

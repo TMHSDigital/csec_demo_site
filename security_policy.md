@@ -84,7 +84,7 @@ This commitment covers only TM Hospitality Strategies and this site's content. I
 For security-related communication:
 
 - Private vulnerability report: [github.com/TMHSDigital/csec_demo_site/security/advisories/new](https://github.com/TMHSDigital/csec_demo_site/security/advisories/new)
-- Security.txt: [/.well-known/security.txt](/.well-known/security.txt)
+- Security.txt: [.well-known/security.txt](.well-known/security.txt)
 
 ## 6. Policy Updates
 
