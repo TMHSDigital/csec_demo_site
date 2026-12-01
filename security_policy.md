@@ -6,7 +6,7 @@ Last Updated: May 2025
 
 ## 1. Introduction
 
-This security policy governs the Cybersecurity Tools Hub hosted at [https://tmhsdigtal.github.io/cybersec-tools-hub](https://tmhsdigtal.github.io/cybersec-tools-hub). This policy establishes guidelines for security testing and vulnerability disclosure.
+This security policy governs the Cybersecurity Tools Hub hosted at [https://tmhsdigital.github.io/csec_demo_site](https://tmhsdigital.github.io/csec_demo_site). This policy establishes guidelines for security testing and vulnerability disclosure.
 
 ## 2. Authorized Security Testing
 
@@ -14,7 +14,7 @@ This security policy governs the Cybersecurity Tools Hub hosted at [https://tmhs
 
 TM Hospitality Strategies explicitly authorizes security testing against this domain **for educational and security improvement purposes**. The primary testing environment is located at:
 
-- [https://tmhsdigtal.github.io/cybersec-tools-hub/test-environment.html](https://tmhsdigtal.github.io/cybersec-tools-hub/test-environment.html)
+- [https://tmhsdigital.github.io/csec_demo_site/test-environment.html](https://tmhsdigital.github.io/csec_demo_site/test-environment.html)
 
 This page contains intentional vulnerabilities designed for educational purposes.
 

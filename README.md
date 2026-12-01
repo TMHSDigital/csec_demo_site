@@ -37,7 +37,7 @@ This site includes a dedicated security testing environment for practicing cyber
 
 ## Live Demo
 
-Visit the live site at: [https://TMHSDigtal.github.io/cybersec-tools-hub](https://TMHSDigtal.github.io/cybersec-tools-hub)
+Visit the live site at: [https://tmhsdigital.github.io/csec_demo_site](https://tmhsdigital.github.io/csec_demo_site)
 
 ## Getting Started
 
@@ -51,8 +51,8 @@ Visit the live site at: [https://TMHSDigtal.github.io/cybersec-tools-hub](https:
 
 1. Clone this repository:
    ```bash
-   git clone https://github.com/TMHSDigtal/cybersec-tools-hub.git
-   cd cybersec-tools-hub
+   git clone https://github.com/TMHSDigital/csec_demo_site.git
+   cd csec_demo_site
    ```
 
 2. Open the project in your favorite code editor
