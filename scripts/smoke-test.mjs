@@ -60,6 +60,20 @@ try {
 
   await home.click('#theme-toggle-btn');
 
+  // Search and filter state round-trips through the URL
+  const linked = await openPage('index.html?category=pentest&q=burp');
+  const linkedCount = await linked.locator('.tool-card').count();
+  const linkedFilter = await linked.getAttribute('.filter-btn.active', 'data-filter');
+  if (linkedCount !== 1 || linkedFilter !== 'pentest') {
+    failures.push(`index.html?category=pentest&q=burp: ${linkedCount} cards, active filter ${linkedFilter}`);
+  }
+  await linked.click('.filter-btn[data-filter="all"]');
+  await linked.fill('#search-input', 'wire');
+  const url = new URL(linked.url());
+  if (url.searchParams.get('q') !== 'wire' || url.searchParams.has('category')) {
+    failures.push(`index.html: URL not updated after search/filter (${url.search})`);
+  }
+
   // Test environment page: loads cleanly, theme toggle works
   const test = await openPage('test-environment.html');
   const before = await test.getAttribute('html', 'data-theme');

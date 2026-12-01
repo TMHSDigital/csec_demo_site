@@ -1,10 +1,39 @@
 document.addEventListener('DOMContentLoaded', () => {
   // Initialize the site (theme is handled by theme.js)
   renderFilterButtons();
-  renderTools(toolsData);
   setupEventListeners();
+  applyStateFromUrl();
   updateActiveNav();
 });
+
+// Restore search and filter from ?q=...&category=..., then render
+function applyStateFromUrl() {
+  const params = new URLSearchParams(location.search);
+  const category = params.get('category');
+  const button = category && document.querySelector(`.filter-btn[data-filter="${CSS.escape(category)}"]`);
+
+  if (button) {
+    setActiveFilter(button);
+  }
+  document.getElementById('search-input').value = params.get('q') || '';
+
+  renderTools(getFilteredTools());
+
+  // Cards are rendered after load, so scroll to a linked card (#tool-<id>) here
+  if (location.hash.startsWith('#tool-')) {
+    const card = document.getElementById(location.hash.slice(1));
+    if (card) card.scrollIntoView();
+  }
+}
+
+// Keep the URL in sync so the current view can be reloaded or shared
+function updateUrl(query, category) {
+  const params = new URLSearchParams();
+  if (query) params.set('q', query);
+  if (category !== 'all') params.set('category', category);
+  const search = params.toString();
+  history.replaceState(null, '', `${location.pathname}${search ? `?${search}` : ''}${location.hash}`);
+}
 
 // Mark the nav link for the current section (Home when no section matches)
 function updateActiveNav() {
@@ -44,6 +73,7 @@ function renderTools(tools) {
 function createToolCard(tool) {
   const card = document.createElement('div');
   card.className = 'tool-card';
+  card.id = `tool-${tool.id}`;
   card.setAttribute('data-category', tool.category);
   
   const { label, icon } = getCategory(tool.category);
@@ -117,6 +147,17 @@ function setupEventListeners() {
 
 // Handle search input and filter tools
 function handleSearch() {
+  const filteredTools = getFilteredTools();
+  renderTools(filteredTools);
+  announce(filteredTools.length === 1 ? '1 tool shown' : `${filteredTools.length} tools shown`);
+  updateUrl(
+    document.getElementById('search-input').value.trim(),
+    document.querySelector('.filter-btn.active').getAttribute('data-filter')
+  );
+}
+
+// Tools matching the active category filter and the search box
+function getFilteredTools() {
   const searchTerm = document.getElementById('search-input').value.toLowerCase();
   const activeFilter = document.querySelector('.filter-btn.active').getAttribute('data-filter');
   
@@ -139,22 +180,22 @@ function handleSearch() {
     });
   }
   
-  renderTools(filteredTools);
-  announce(filteredTools.length === 1 ? '1 tool shown' : `${filteredTools.length} tools shown`);
+  return filteredTools;
 }
 
 // Handle category filter buttons
 function handleFilter(e) {
-  const filterButtons = document.querySelectorAll('.filter-btn');
-  filterButtons.forEach(btn => {
-    btn.classList.remove('active');
-    btn.setAttribute('aria-pressed', 'false');
-  });
-  
-  e.target.classList.add('active');
-  e.target.setAttribute('aria-pressed', 'true');
-  
+  setActiveFilter(e.target);
   handleSearch(); // Re-apply search with new filter
+}
+
+// Mark one filter button active (and pressed), clearing the others
+function setActiveFilter(activeButton) {
+  document.querySelectorAll('.filter-btn').forEach(btn => {
+    const isActive = btn === activeButton;
+    btn.classList.toggle('active', isActive);
+    btn.setAttribute('aria-pressed', String(isActive));
+  });
 }
 
 // Handle copy to clipboard functionality
