@@ -1,9 +1,9 @@
-# Security Policy for TMHSDigtal Cybersecurity Tools Hub
-Contact: mailto:contact@example.com
-Expires: 2026-12-31T23:59:59Z
+# Security contact for the Cybersecurity Tools Hub
+# Report vulnerabilities privately through GitHub's private vulnerability reporting.
+Contact: https://github.com/TMHSDigital/csec_demo_site/security/advisories/new
+Expires: 2027-11-30T23:59:59Z
 Preferred-Languages: en
-Canonical: https://tmhsdigtal.github.io/.well-known/security.txt
-Policy: https://tmhsdigtal.github.io/security_policy.md
-# This domain is explicitly designated as a security testing environment.
-# The owner authorizes security testing against this domain for educational
-# and security improvement purposes. 
+Canonical: https://tmhsdigital.github.io/csec_demo_site/.well-known/security.txt
+Policy: https://tmhsdigital.github.io/csec_demo_site/security_policy.md
+# The intentional vulnerabilities on test-environment.html are in scope for
+# practice only; see the policy for what may be tested.

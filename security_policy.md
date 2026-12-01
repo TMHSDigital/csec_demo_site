@@ -53,7 +53,7 @@ Security testing must:
 If you discover a vulnerability that is not part of the intentional test environment:
 
 1. Document the vulnerability using the provided [Vulnerability Report Template](tools/VULNERABILITY_REPORT_TEMPLATE.md)
-2. Submit the report to [contact@example.com](mailto:contact@example.com)
+2. Submit it privately through GitHub's [private vulnerability reporting](https://github.com/TMHSDigital/csec_demo_site/security/advisories/new) (do not open a public issue)
 3. Allow a reasonable timeframe for acknowledgment (typically 48-72 hours)
 
 ### 3.2 Responsible Disclosure
@@ -83,7 +83,7 @@ This commitment covers only TM Hospitality Strategies and this site's content. I
 
 For security-related communication:
 
-- Email: [contact@example.com](mailto:contact@example.com)
+- Private vulnerability report: [github.com/TMHSDigital/csec_demo_site/security/advisories/new](https://github.com/TMHSDigital/csec_demo_site/security/advisories/new)
 - Security.txt: [/.well-known/security.txt](/.well-known/security.txt)
 
 ## 6. Policy Updates
