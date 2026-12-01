@@ -12,7 +12,7 @@ A responsive, accessible GitHub Pages site to showcase essential cybersecurity t
 - 📋 Copy-to-clipboard functionality for code snippets
 - 📱 Mobile-friendly responsive design
 - ♿ Accessible markup with ARIA labels
-- 🔒 Security-focused with proper HTML sanitization and security headers
+- 🔒 Security-focused with proper HTML sanitization and a Content Security Policy
 - 🚀 Automatic deployment via GitHub Actions
 
 ## Security Testing Environment
@@ -23,7 +23,7 @@ This site includes a dedicated security testing environment for practicing cyber
 - **Legal Authorization**: Clear statements authorizing security testing against this domain
 - **Common Vulnerabilities**: Practice environment with XSS, SQL injection simulation, IDOR, and more
 - **Tool-specific Scenarios**: Each vulnerability is paired with recommended tools for testing
-- **Security Headers**: Implementation of best practices for web security
+- **Security Headers**: A teaching point: GitHub Pages does not allow custom response headers, so only policies settable from HTML (CSP, referrer) are applied
 - **Standard Compliance**: Includes security.txt in .well-known directory
 
 ### Using the Test Environment
@@ -143,7 +143,8 @@ If you prefer to deploy manually:
 
 This site implements several security best practices:
 
-- Content Security Policy headers
+- Content Security Policy via `<meta http-equiv>` (GitHub Pages cannot send custom HTTP headers, so `X-Frame-Options`, `X-Content-Type-Options`, `Permissions-Policy` and CSP `frame-ancestors` are not available; host on Netlify or Cloudflare Pages with a `_headers` file if you need them)
+- Referrer policy via `<meta name="referrer">`
 - No external CDNs (all assets are self-hosted)
 - Proper HTML sanitization to prevent XSS attacks
 - Secure link attributes (rel="noopener noreferrer" for external links)

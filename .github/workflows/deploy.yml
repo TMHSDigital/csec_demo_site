@@ -28,19 +28,6 @@ jobs:
       - name: Setup Pages
         uses: actions/configure-pages@v4
         
-      # Security headers setup
-      - name: Create _headers file
-        run: |
-          mkdir -p _site
-          cat > _site/_headers << EOL
-          /*
-            Content-Security-Policy: default-src 'self'; script-src 'self'
-            X-Content-Type-Options: nosniff
-            X-Frame-Options: DENY
-            Referrer-Policy: no-referrer
-            Permissions-Policy: geolocation=(), microphone=(), camera=()
-          EOL
-
       # Copy all files to the _site directory
       - name: Copy site files
         run: |
