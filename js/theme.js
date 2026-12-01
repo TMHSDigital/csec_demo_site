@@ -1,6 +1,10 @@
-// Light/dark theme, shared by every page
+// Light/dark theme, shared by every page. Loaded in <head> (not deferred) so
+// the theme is set on <html> before first paint, with no light flash for
+// dark-mode users.
+document.documentElement.setAttribute('data-theme', getPreferredTheme());
+
 document.addEventListener('DOMContentLoaded', () => {
-  initTheme();
+  updateToggleState();
 
   const themeToggleBtn = document.getElementById('theme-toggle-btn');
   if (themeToggleBtn) {
@@ -8,28 +12,39 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 });
 
-// Initialize theme based on user preference or system preference
-function initTheme() {
-  const prefersDarkMode = window.matchMedia('(prefers-color-scheme: dark)').matches;
-  const savedTheme = localStorage.getItem('theme');
-
-  if (savedTheme) {
-    document.body.setAttribute('data-theme', savedTheme);
-  } else if (prefersDarkMode) {
-    document.body.setAttribute('data-theme', 'dark');
-  } else {
-    document.body.setAttribute('data-theme', 'light');
+// Saved choice first, then the system preference
+function getPreferredTheme() {
+  const savedTheme = readSavedTheme();
+  if (savedTheme === 'dark' || savedTheme === 'light') {
+    return savedTheme;
   }
-  updateToggleState();
+  return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+}
+
+// localStorage can throw (blocked site data, some privacy modes)
+function readSavedTheme() {
+  try {
+    return localStorage.getItem('theme');
+  } catch {
+    return null;
+  }
+}
+
+function saveTheme(theme) {
+  try {
+    localStorage.setItem('theme', theme);
+  } catch {
+    // Storage unavailable: the theme still applies to this page view
+  }
 }
 
 // Toggle between light and dark theme
 function toggleTheme() {
-  const currentTheme = document.body.getAttribute('data-theme');
+  const currentTheme = document.documentElement.getAttribute('data-theme');
   const newTheme = currentTheme === 'light' ? 'dark' : 'light';
 
-  document.body.setAttribute('data-theme', newTheme);
-  localStorage.setItem('theme', newTheme);
+  document.documentElement.setAttribute('data-theme', newTheme);
+  saveTheme(newTheme);
   updateToggleState();
 }
 
@@ -37,7 +52,7 @@ function toggleTheme() {
 function updateToggleState() {
   const themeToggleBtn = document.getElementById('theme-toggle-btn');
   if (themeToggleBtn) {
-    const isDark = document.body.getAttribute('data-theme') === 'dark';
+    const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
     themeToggleBtn.setAttribute('aria-pressed', String(isDark));
   }
 }

@@ -2,7 +2,26 @@ document.addEventListener('DOMContentLoaded', () => {
   // Initialize the site (theme is handled by theme.js)
   renderTools(toolsData);
   setupEventListeners();
+  updateActiveNav();
 });
+
+// Mark the nav link for the current section (Home when no section matches)
+function updateActiveNav() {
+  const links = [...document.querySelectorAll('nav a')];
+  const current = links.find(a => a.getAttribute('href') === location.hash) ||
+    links.find(a => a.getAttribute('href') === '#');
+
+  links.forEach(a => {
+    const isCurrent = a === current;
+    a.classList.toggle('active', isCurrent);
+    if (isCurrent) {
+      a.setAttribute('aria-current', 'location');
+    } else {
+      a.removeAttribute('aria-current');
+    }
+  });
+}
+window.addEventListener('hashchange', updateActiveNav);
 
 // Render the tool cards to the DOM
 function renderTools(tools) {
@@ -122,36 +141,51 @@ function handleFilter(e) {
 }
 
 // Handle copy to clipboard functionality
-function handleCopy(e) {
-  const targetId = e.target.getAttribute('data-clipboard-target');
-  const targetElement = document.getElementById(targetId);
+async function handleCopy(e) {
+  const button = e.target;
+  const targetElement = document.getElementById(button.getAttribute('data-clipboard-target'));
   
   if (!targetElement) return;
   
   const textToCopy = targetElement.textContent;
+  let copied;
+  try {
+    await navigator.clipboard.writeText(textToCopy);
+    copied = true;
+  } catch {
+    // Clipboard API missing (non-secure context) or denied
+    copied = copyWithTextarea(textToCopy);
+  }
   
-  // Create a temporary textarea element to copy from
+  // Remember the label once, so a second click during feedback keeps it
+  if (!button.dataset.label) button.dataset.label = button.textContent;
+  button.textContent = copied ? 'Copied!' : 'Copy failed';
+  button.classList.toggle('copied', copied);
+  announce(copied ? 'Copied to clipboard' : 'Copy failed');
+  
+  clearTimeout(button.resetTimer);
+  button.resetTimer = setTimeout(() => {
+    button.textContent = button.dataset.label;
+    button.classList.remove('copied');
+  }, 2000);
+}
+
+// Fallback copy for browsers without the async Clipboard API
+function copyWithTextarea(text) {
   const textarea = document.createElement('textarea');
-  textarea.value = textToCopy;
+  textarea.value = text;
   textarea.setAttribute('readonly', '');
   textarea.style.position = 'absolute';
   textarea.style.left = '-9999px';
   document.body.appendChild(textarea);
-  
   textarea.select();
-  document.execCommand('copy');
-  document.body.removeChild(textarea);
-  
-  // Show "Copied!" feedback
-  const originalText = e.target.textContent;
-  e.target.textContent = 'Copied!';
-  e.target.classList.add('copied');
-  announce('Copied to clipboard');
-  
-  setTimeout(() => {
-    e.target.textContent = originalText;
-    e.target.classList.remove('copied');
-  }, 2000);
+  try {
+    return document.execCommand('copy');
+  } catch {
+    return false;
+  } finally {
+    document.body.removeChild(textarea);
+  }
 }
 
 // Announce a short message to screen readers via the live region

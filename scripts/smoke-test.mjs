@@ -58,9 +58,9 @@ try {
 
   // Test environment page: loads cleanly, theme toggle works
   const test = await openPage('test-environment.html');
-  const before = await test.getAttribute('body', 'data-theme');
+  const before = await test.getAttribute('html', 'data-theme');
   await test.click('#theme-toggle-btn');
-  const after = await test.getAttribute('body', 'data-theme');
+  const after = await test.getAttribute('html', 'data-theme');
   if (before === after) failures.push('test-environment.html: theme toggle did not change the theme');
 } finally {
   await browser.close();
